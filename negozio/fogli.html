@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="it"><meta charset="utf-8"><title>Fogli per il negozio</title>
+<link href="https://fonts.googleapis.com/css2?family=Mynerve&family=Reenie+Beanie&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=block" rel="stylesheet">
+<style>:root{--ink:#23318f;--rosso:#c2182f;--hi:#efe448;--sc:"Sofia Sans Extra Condensed";--hw:"Reenie Beanie"}*{box-sizing:border-box}html,body{margin:0;overflow:hidden}
+.sc{font-family:var(--sc);font-weight:900}.hw{font-family:var(--hw)}.fb{display:none}svg{overflow:visible}
+.ico{position:relative;width:512px;height:512px;overflow:hidden}.ico svg{position:absolute}
+#cop{position:relative;width:1024px;height:500px;background:#cbd9d2;overflow:hidden}
+#cop .foglio{position:absolute;left:62px;top:52px;width:470px;rotate:-2deg}
+#cop h1{font:900 132px/.8 var(--sc);color:var(--ink);margin:0;letter-spacing:-.02em}#cop h1 span{display:block;font-size:56px;letter-spacing:0;line-height:1}
+#cop p{display:inline-block;margin:26px 0 0;padding:7px 20px 9px;background:var(--hi);font:800 36px/1 var(--sc);color:var(--ink);clip-path:polygon(1% 7%,30% 2%,62% 6%,99% 0,100% 30%,98% 52%,100% 74%,98% 97%,66% 94%,34% 100%,2% 95%,0 66%,2% 44%,0 24%)}
+.sch{position:relative;width:1080px;height:1920px;overflow:hidden}.sch h2{position:absolute;left:50px;right:50px;top:0;height:310px;margin:0;display:grid;place-items:center;text-align:center;font:900 118px/.92 var(--sc);text-wrap:balance}
+.sch .g{position:absolute;left:90px;top:310px;width:900px;height:1560px;outline:6px solid var(--ink);overflow:hidden;background:#dce5db}.sch iframe{width:375px;height:650px;border:0;transform:scale(2.4);transform-origin:0 0}
+</style><body><script src="/engine.js"></script><script src="/evento.js"></script><script type="module">
+const q=new URLSearchParams(location.search).get('f'),B=document.body,w=ms=>new Promise(r=>setTimeout(r,ms));
+// Le funzioni interne dei disegni servono solo qui: il file del gioco resta com'è
+const src=(await(await fetch('/grafica.js')).text()).replace('return { icon,','return { capo:(p,s,w)=>{seed=s;W=w;return head(p)+acc(p)}, busto:(p,s,w)=>{seed=s;W=w;return bust(p)+head(p)+acc(p)}, icon,');
+const Art=new Function(src+';return Art')();
+if(q=='icona')B.innerHTML=`<div class="ico" style="background:#efe448"><svg viewBox="0 0 512 512" width="512" height="512"><g fill="none" stroke="#c2182f"><circle cx="256" cy="256" r="212" stroke-width="22"/><circle cx="256" cy="256" r="182" stroke-width="6"/></g></svg><svg viewBox="-9 -15 112 112" width="512" height="512">${Art.busto(Art.TIER[0],4242,3.2)}</svg></div>`;
+else if(q=='copertina'){B.innerHTML=`<div id="cop"><svg style="position:absolute;left:0;top:0" width="1024" height="500" viewBox="-196 -14 632 308.6">${Art.scene(0,3)}</svg><div class="foglio"><h1><span>Ministero delle</span>Scartoffie</h1><p>Timbra tutto. Leggi niente.</p></div></div>`;
+ B.querySelector('#cop svg>g').remove();B.querySelector('#queue').innerHTML=Art.queue(4);B.querySelector('#pile').innerHTML=Art.pile(10)}
+else{const S=Engine.fresh();Object.assign(S,{rank:9,stamps:900,reforms:2,decreti:5,u:[52000,8300,640,90,3,0,50,8,0,0],bought:[640,140,30,26,3,0,40,12,0,0],moduli:4.2e11,total:2e12,coda:90000,fila:9000,plan:'16'.includes(q)?1e4:10,qlv:9,arch:4,done:[true,true,q=='3'],claimed:[true,true,false],played:2000,last:Date.now(),cards:{timbroni:5,protocolli:3,faldoni:2,sportello:9,lentini:3,copia:2,cavilli:1,rinvii:2,stagista:1,veranda:1}});
+ const N={1:['Produci moduli. Nessuno sa perché.','#cbd9d2','#23318f'],2:['Timbra tutto. Leggi niente.','#efe448','#23318f'],3:['Fai carriera senza merito','#2e5e50','#f6f8f1'],4:['Colleziona funzionari discutibili','#efb8b8','#23318f'],5:['Ogni allegato ne chiede un altro','#cbd9d2','#23318f'],6:['Conquista perfino il Catasto','#ffb27a','#23318f'],7:['Click Day: un server, zero speranze','#efe448','#23318f'],8:['Riforma tutto e ricomincia','#2e5e50','#f6f8f1']}[q];
+ if(q=='2'){Object.assign(S,Engine.fresh(),{rank:2,u:[34,4,0,0,0,0,0,0,0,0],bought:[34,4,0,0,0,0,0,0,0,0],moduli:4210,total:5000,coda:46,qlv:2,stamps:120,played:300,last:Date.now(),done:[true,false,true],claimed:[true,false,true],cards:{timbroni:2}})}
+ if(q=='7')ClickDay.trial(S,Date.now());
+ localStorage.setItem('scartoffie1',JSON.stringify(S));
+ B.innerHTML=`<div class="sch" style="background:${N[1]}"><h2 style="color:${N[2]}"><span>${N[0]}</span></h2><div class="g"><iframe src="/index.html"></iframe></div></div>`;
+ const F=B.querySelector('iframe');await new Promise(r=>F.onload=r);await w(300);const d=F.contentDocument,g=i=>d.getElementById(i),tab=t=>d.querySelector(`[data-t=${t}]`).click();
+ g('play').click();await w(700);if(g('dlg').open)g('dbt').firstChild?.click();
+ if(q=='2')d.head.insertAdjacentHTML('beforeend','<style>.imp{animation:none!important;opacity:.85!important}.pop{display:none}</style>'),setInterval(()=>g('stamp').click(),450);
+ if(q=='3'){tab('mis');g('mc2').click()}if(q=='4')tab('fun');if(q=='5'){tab('mis');await w(200);g('prb').click();await w(300);g('prat').scrollIntoView({block:'center'})}
+ if(q=='6')d.querySelector('[data-o="1"]').click();if(q=='7'){g('clk').click();g('evin').click();setInterval(()=>{if(!/instabile|fiamme/.test(g('evd').textContent.split('Come funziona')[0]))g('evsend').click()},120)}if(q=='8')tab('rif')}
+const fr=B.querySelector('iframe');if(fr)setInterval(()=>{const e=fr.contentDocument.activeElement;e&&e.blur&&e.blur()},100);await document.fonts.ready;document.title='pronto';
+</script></body></html>
